@@ -511,6 +511,9 @@ components:
           format: date
           description: End date of the query range (required). yyyy-MM-dd
           example: 2025-09-30
+        useExternalApis:
+          type: boolean
+          description: Decision whether to use external APIs defined in ECM under System > Rates APIs.
         originDepot:
           allOf:
             - $ref: '#/components/schemas/Company'
@@ -1353,6 +1356,8 @@ components:
           type: string
           description: >
             Optional, buying contract number this rate line references.
+        referenceContractOwner:
+          $ref: '#/components/schemas/Company'
       required:
         - priceInformation
         - rateType
