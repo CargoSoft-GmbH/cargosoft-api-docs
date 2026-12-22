@@ -91,7 +91,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: "#/components/schemas/Identifier"
+                $ref: "#/components/schemas/CodeConverterLookupGenericClass"
             examples:
               LookupCodeConverterIdentifierExample:
                 summary: Example of looking up all EDI code conversions of an EDI
@@ -660,7 +660,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: "#/components/schemas/ShipmenLookupGenericClass"
+                $ref: "#/components/schemas/ShipmentLookupGenericClass"
             examples:
               LookupShipmentIdentifierExample:
                 summary: Example of looking up shipment
@@ -980,7 +980,7 @@ paths:
             schema:
               type: array
               items:
-                $ref: "#/components/schemas/Identifier"
+                $ref: "#/components/schemas/ShipmentMemoLookupGenericClass"
             examples:
               LookupShipmentMemoIdentifierExample:
                 summary: Example of looking up the memo lines attached to a shipment
@@ -1176,6 +1176,55 @@ components:
           type: string
           description: "The CargoSoft internal (or, depending on direction, external)\
             \ code the source code is converted to."
+    CodeConverterLookupGenericClass:
+      type: object
+      properties:
+        key:
+          type: string
+          description: Identifier key. For instance a ShipmentIdentifier
+          enum:
+          - CLIENT
+          - EDIPARTNER
+          - DIRECTION
+          - CODETYPE
+          - SOURCECODE
+        value:
+          type: string
+          description: "The value of the identifier. Used with match mode EQUALS,\
+            \ CONTAINS, GT, LT, GE and LE."
+        values:
+          type: array
+          description: A list of values of the identifier. Used with match mode IN.
+          items:
+            type: string
+        identifiers:
+          type: array
+          description: A list of identifiers combined with the logical or. Used with
+            match mode OR.
+          items:
+            $ref: "#/components/schemas/CodeConverterLookupGenericClass"
+        match_mode:
+          type: string
+          default: EQUALS
+          description: The match mode.
+          enum:
+          - EQUALS
+          - CONTAINS
+          - IN
+          - OR
+          - GT
+          - LT
+          - GE
+          - LE
+          x-enumDescriptions:
+            OR: Or.
+            EQUALS: Equals.
+            IN: In.
+            LT: Lower than.
+            LE: Lower equals
+            CONTAINS: Contains
+            GT: Greater than.
+            GE: Greater equals
     ContainsIdentifier:
       allOf:
       - $ref: "#/components/schemas/IdentifierShipmentMemoIdentifier"
@@ -1237,6 +1286,63 @@ components:
             CONTAINS: Contains
             GT: Greater than.
             GE: Greater equals
+    IdentifierCodeConverterIdentifier:
+      type: object
+      description: Description of the Identifier DTO schema. This DTO contains the
+        match mode and identifiers of a functional object for instance the shipment
+        identifier.
+      discriminator:
+        propertyName: matchMode
+        mapping:
+          EqualsIdentifierMapped: "#/components/schemas/EqualsIdentifier"
+          ContainsIdentifierMapped: "#/components/schemas/ContainsIdentifier"
+          InIdentifierMapped: "#/components/schemas/InIdentifier"
+          OrIdentifierMapped: "#/components/schemas/OrIdentifier"
+          GreaterThanIdentifierMapped: "#/components/schemas/GreaterThanIdentifier"
+          LessThanIdentifierMapped: "#/components/schemas/LessThanIdentifier"
+          GreaterEqualIdentifierMapped: "#/components/schemas/GreaterEqualIdentifier"
+          LessEqualIdentifierMapped: "#/components/schemas/LessEqualIdentifier"
+      properties:
+        key:
+          type: string
+          description: Identifier key. For instance a ShipmentIdentifier
+          enum:
+          - CLIENT
+          - EDIPARTNER
+          - DIRECTION
+          - CODETYPE
+          - SOURCECODE
+        match_mode:
+          type: string
+          default: EQUALS
+          description: The match mode.
+          enum:
+          - EQUALS
+          - CONTAINS
+          - IN
+          - OR
+          - GT
+          - LT
+          - GE
+          - LE
+          x-enumDescriptions:
+            OR: Or.
+            EQUALS: Equals.
+            IN: In.
+            LT: Lower than.
+            LE: Lower equals
+            CONTAINS: Contains
+            GT: Greater than.
+            GE: Greater equals
+    IdentifierListIdentifierCodeConverterIdentifier:
+      type: object
+      items:
+        $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
+      properties:
+        first:
+          $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
+        last:
+          $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
     IdentifierLookupIdentifier:
       type: object
       description: Description of the Identifier DTO schema. This DTO contains the
@@ -1300,63 +1406,6 @@ components:
       description: This identifier combines a list of identifier with the logical
         or.
       title: OrIdentifier
-    IdentifierCodeConverterIdentifier:
-      type: object
-      description: Description of the Identifier DTO schema. This DTO contains the
-        match mode and identifiers of a functional object for instance the shipment
-        identifier.
-      discriminator:
-        propertyName: matchMode
-        mapping:
-          EqualsIdentifierMapped: "#/components/schemas/EqualsIdentifier"
-          ContainsIdentifierMapped: "#/components/schemas/ContainsIdentifier"
-          InIdentifierMapped: "#/components/schemas/InIdentifier"
-          OrIdentifierMapped: "#/components/schemas/OrIdentifier"
-          GreaterThanIdentifierMapped: "#/components/schemas/GreaterThanIdentifier"
-          LessThanIdentifierMapped: "#/components/schemas/LessThanIdentifier"
-          GreaterEqualIdentifierMapped: "#/components/schemas/GreaterEqualIdentifier"
-          LessEqualIdentifierMapped: "#/components/schemas/LessEqualIdentifier"
-      properties:
-        key:
-          type: string
-          description: Identifier key. For instance a ShipmentIdentifier
-          enum:
-          - CLIENT
-          - EDIPARTNER
-          - DIRECTION
-          - CODETYPE
-          - SOURCECODE
-        match_mode:
-          type: string
-          default: EQUALS
-          description: The match mode.
-          enum:
-          - EQUALS
-          - CONTAINS
-          - IN
-          - OR
-          - GT
-          - LT
-          - GE
-          - LE
-          x-enumDescriptions:
-            OR: Or.
-            EQUALS: Equals.
-            IN: In.
-            LT: Lower than.
-            LE: Lower equals
-            CONTAINS: Contains
-            GT: Greater than.
-            GE: Greater equals
-    IdentifierListIdentifierCodeConverterIdentifier:
-      type: object
-      items:
-        $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
-      properties:
-        first:
-          $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
-        last:
-          $ref: "#/components/schemas/IdentifierCodeConverterIdentifier"
     EFile:
       type: object
       description: Description of the EFile DTO schema for electronic data like PDF's.
@@ -1421,8 +1470,7 @@ components:
           type: string
     EFileLookupGenericClass:
       type: object
-      anyOf:
-      - $ref: "#/components/schemas/EqualsIdentifier"
+      description: Only match mode EQUALS is supported.
       properties:
         key:
           type: string
@@ -1444,6 +1492,9 @@ components:
               \ efile documents."
             CLIENT: "Mandant, required together with REFERENCE to scope the search\
               \ to a single efile client."
+        value:
+          type: string
+          description: The value of the identifier.
         match_mode:
           type: string
           default: EQUALS
@@ -2991,17 +3042,8 @@ components:
           description: A specific segment of the overall transport journey
           items:
             $ref: "#/components/schemas/CarriageLeg"
-    ShipmenLookupGenericClass:
+    ShipmentLookupGenericClass:
       type: object
-      anyOf:
-      - $ref: "#/components/schemas/EqualsIdentifier"
-      - $ref: "#/components/schemas/InIdentifier"
-      - $ref: "#/components/schemas/ContainsIdentifier"
-      - $ref: "#/components/schemas/OrIdentifier"
-      - $ref: "#/components/schemas/LessThanIdentifier"
-      - $ref: "#/components/schemas/LessEqualIdentifier"
-      - $ref: "#/components/schemas/GreaterThanIdentifier"
-      - $ref: "#/components/schemas/GreaterEqualIdentifier"
       properties:
         key:
           type: string
@@ -3053,6 +3095,21 @@ components:
               in combination with the client.
             SHIPMENT_CLOSED: "Flag if the shipment is done. Possible values are [J,\
               \ N]."
+        value:
+          type: string
+          description: "The value of the identifier. Used with match mode EQUALS,\
+            \ CONTAINS, GT, LT, GE and LE."
+        values:
+          type: array
+          description: A list of values of the identifier. Used with match mode IN.
+          items:
+            type: string
+        identifiers:
+          type: array
+          description: A list of identifiers combined with the logical or. Used with
+            match mode OR.
+          items:
+            $ref: "#/components/schemas/ShipmentLookupGenericClass"
         match_mode:
           type: string
           default: EQUALS
@@ -3190,6 +3247,53 @@ components:
       properties:
         errorMessage:
           type: string
+    ShipmentMemoLookupGenericClass:
+      type: object
+      properties:
+        key:
+          type: string
+          description: Identifier key. For instance a ShipmentIdentifier
+          enum:
+          - ID
+          - SHIPMENT_NUMBER
+          - CLIENT
+        value:
+          type: string
+          description: "The value of the identifier. Used with match mode EQUALS,\
+            \ CONTAINS, GT, LT, GE and LE."
+        values:
+          type: array
+          description: A list of values of the identifier. Used with match mode IN.
+          items:
+            type: string
+        identifiers:
+          type: array
+          description: A list of identifiers combined with the logical or. Used with
+            match mode OR.
+          items:
+            $ref: "#/components/schemas/ShipmentMemoLookupGenericClass"
+        match_mode:
+          type: string
+          default: EQUALS
+          description: The match mode.
+          enum:
+          - EQUALS
+          - CONTAINS
+          - IN
+          - OR
+          - GT
+          - LT
+          - GE
+          - LE
+          x-enumDescriptions:
+            OR: Or.
+            EQUALS: Equals.
+            IN: In.
+            LT: Lower than.
+            LE: Lower equals
+            CONTAINS: Contains
+            GT: Greater than.
+            GE: Greater equals
     IdentifierListIdentifierShipmentMemoIdentifier:
       type: object
       items:
