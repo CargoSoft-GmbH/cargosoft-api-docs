@@ -1192,17 +1192,6 @@ components:
           type: string
           description: "The value of the identifier. Used with match mode EQUALS,\
             \ CONTAINS, GT, LT, GE and LE."
-        values:
-          type: array
-          description: A list of values of the identifier. Used with match mode IN.
-          items:
-            type: string
-        identifiers:
-          type: array
-          description: A list of identifiers combined with the logical or. Used with
-            match mode OR.
-          items:
-            $ref: "#/components/schemas/CodeConverterLookupGenericClass"
         match_mode:
           type: string
           default: EQUALS
@@ -3099,17 +3088,6 @@ components:
           type: string
           description: "The value of the identifier. Used with match mode EQUALS,\
             \ CONTAINS, GT, LT, GE and LE."
-        values:
-          type: array
-          description: A list of values of the identifier. Used with match mode IN.
-          items:
-            type: string
-        identifiers:
-          type: array
-          description: A list of identifiers combined with the logical or. Used with
-            match mode OR.
-          items:
-            $ref: "#/components/schemas/ShipmentLookupGenericClass"
         match_mode:
           type: string
           default: EQUALS
@@ -3261,17 +3239,6 @@ components:
           type: string
           description: "The value of the identifier. Used with match mode EQUALS,\
             \ CONTAINS, GT, LT, GE and LE."
-        values:
-          type: array
-          description: A list of values of the identifier. Used with match mode IN.
-          items:
-            type: string
-        identifiers:
-          type: array
-          description: A list of identifiers combined with the logical or. Used with
-            match mode OR.
-          items:
-            $ref: "#/components/schemas/ShipmentMemoLookupGenericClass"
         match_mode:
           type: string
           default: EQUALS
